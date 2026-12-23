@@ -3,169 +3,256 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090a0b">
-  <meta name="description" content="Rowan es un asistente de escritorio con voz, conversación y presencia propia. Vive a un clic, en tu pantalla.">
-  <title>Rowan — Un asistente que está contigo</title>
+  <meta name="theme-color" content="#112d2b">
+  <title>Rowan 2.0: tú lo pides, Rowan lo hace</title>
+  <meta name="description" content="Rowan es un asistente en español que vive en tu PC con Windows. Conversa, trabaja en tus archivos y maneja tus programas con la IA que tú elijas.">
+  <link rel="canonical" href="https://62671534m-ctrl.github.io/rowan-island-releases/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rowan 2.0: tú lo pides, Rowan lo hace">
+  <meta property="og:description" content="Un asistente en español que vive en tu PC. Conversa, trabaja en tus archivos y maneja tus programas.">
+  <meta property="og:image" content="https://62671534m-ctrl.github.io/rowan-island-releases/v2/img/og.jpg">
+  <meta property="og:locale" content="es_ES">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/app-icon.png">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="demo.css">
-  <link rel="stylesheet" href="showcase.css">
-  <link rel="stylesheet" href="promo.css">
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-71D1NRCXZP"></script>
+  <link rel="preload" href="v2/fuentes/inter-600.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="v2/fuentes/serif.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="v2/pagina.css">
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-71D1NRCXZP');
+    // Google Analytics, solo en la página publicada: las pruebas en la PC no cuentan como visitas
+    if (location.hostname.endsWith('github.io')) {
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date()); gtag('config', 'G-71D1NRCXZP');
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-71D1NRCXZP'; document.head.append(s);
+    }
   </script>
-<style>.closing-copy{min-width:0}.more-downloads{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;max-width:520px}.more-downloads a{display:block;padding:13px 15px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);color:inherit;text-decoration:none;font-size:13px;line-height:1.45}.more-downloads a:hover{border-color:currentColor}.more-downloads b,.more-downloads span{display:block}.more-downloads span{opacity:.72}.more-downloads i{font-weight:400;font-style:normal;opacity:.72}.closing .privacy-note{margin-top:18px;max-width:520px;font-size:12px;line-height:1.5}.privacy-note a{color:inherit;text-decoration:underline}@media(max-width:600px){.more-downloads{grid-template-columns:1fr}}</style></head>
+</head>
 <body>
-  <div class="ambient-aura" aria-hidden="true"><span></span><span></span><span></span></div>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- Animación de bienvenida -->
-  <div id="welcome-intro" class="welcome-intro" aria-label="Bienvenida a Rowan Island">
-    <div class="welcome-inner">
-      <div class="welcome-pill" aria-hidden="true"><i></i><i></i></div>
-      <div class="welcome-kicker">WINDOWS 10 &amp; 11 · v2.0</div>
-      <div class="welcome-title">Rowan Island</div>
-      <p class="welcome-subtitle">Tu escritorio, <em>ahora cobra vida.</em></p>
-      <div class="welcome-chips">
-        <span>Notch en Windows</span>
-        <span>9 pestañas en vivo</span>
-        <span>100 emociones</span>
-        <span>Modo Live IA</span>
-      </div>
-      <div class="welcome-progress"><i></i></div>
-    </div>
+<header class="barra">
+  <div class="ancho">
+    <a class="marca" href="#inicio" aria-label="Rowan, ir al inicio"><svg viewBox="0 0 21 20" fill="currentColor" aria-hidden="true"><rect width="8" height="20" rx="4"/><rect x="13" width="8" height="20" rx="4"/></svg>rowan</a>
+    <nav aria-label="Secciones"><a href="#modos">Qué hace</a><a href="#temas">Temas</a><a href="#isla">La isla</a><a href="#ia">Tu IA</a><a href="#terminal">Terminal</a><a href="#celular">Celular</a></nav>
+    <a class="boton lleno baja-ya" href="#descarga">Descargar</a>
   </div>
+</header>
 
-  <header class="nav wrap">
-    <a class="brand" href="#inicio" aria-label="Rowan, inicio"><span class="brand-mark"><i></i><i></i></span><span>rowan</span></a>
-    <nav aria-label="Navegación principal"><a href="#presentacion">Presentación</a><a href="#demo">Probar Rowan</a><a href="#island">Dynamic Island</a><a href="#emociones">Emociones</a><a href="#privacidad">Control</a></nav>
-    <a class="nav-cta" href="#descarga">Descargar <span>↓</span></a>
-  </header>
+<main id="contenido">
+  <section class="portada" id="inicio">
+    <div class="cielo" aria-hidden="true"><video id="fondo" muted loop playsinline autoplay preload="auto" disablepictureinpicture></video></div>
+    <div class="ancho saludo">
+      <svg class="cara" role="img" aria-label="La cara de Rowan: dos ojos que te siguen"></svg>
+      <h1><span>Tú lo pides.</span> <em>Rowan lo hace.</em></h1>
+      <p class="entrada">Un asistente en español que vive en tu PC. Conversa contigo, trabaja en tus archivos y maneja tus programas, con la IA que tú elijas.</p>
+      <div class="acciones">
+        <a class="boton lleno" href="#descarga">Descargar Rowan 2.0</a>
+        <a class="boton linea" id="ver-video" href="#video">Ver el video <small>53 s</small></a>
+      </div>
+    </div>
+    <div class="ancho elegir">
+      <p class="elige">Cambia de mundo. Son temas de Rowan.</p>
+      <div class="mundos" role="group" aria-label="Elegir un tema para la página"></div>
+    </div>
+  </section>
 
-  <main>
-    <section class="hero wrap" id="inicio">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> TU ESPACIO, CON UN POCO MÁS DE VIDA</div>
-        <h1>Una presencia<br>que <em>te acompaña.</em></h1>
-        <p class="lede">Rowan es un asistente para tu escritorio que conversa contigo, te escucha y aparece justo cuando lo necesitas.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#experiencia">Descubre Rowan <span>↓</span></a>
-          <button type="button" class="button ghost-promo" data-jump-promo="0">Ver presentación</button>
+  <section class="video" id="video">
+    <div class="ancho">
+      <h2>Míralo <em>en acción.</em></h2>
+      <div class="cine">
+        <video playsinline preload="none" aria-label="Video de Rowan 2.0"></video>
+        <button class="darle" type="button"><span><svg viewBox="0 0 17 19" fill="currentColor" aria-hidden="true"><path d="M0 1.6C0 .4 1.3-.4 2.4.2l13.7 7.9c1 .6 1 2.1 0 2.7L2.4 18.8C1.3 19.4 0 18.6 0 17.4z"/></svg>Ver con sonido</span></button>
+      </div>
+      <div class="cartelera">
+        <button type="button" data-video="rowan-2" aria-pressed="true"><b>Rowan 2.0</b><span>Todo lo nuevo, en 53 segundos</span></button>
+        <button type="button" data-video="cursor" aria-pressed="false"><b>El cursor cansado</b><span>Un cuento corto, 40 segundos</span></button>
+        <button type="button" data-video="zoom" aria-pressed="false"><b>Zoom infinito</b><span>Un mundo dentro de otro, 34 segundos</span></button>
+        <button type="button" data-video="arcade" aria-pressed="false"><b>Rowan Arcade</b><span>Si Rowan fuera un juego, 40 segundos</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="modos">
+    <div class="ancho">
+      <h2>Tú decides <em>hasta dónde.</em></h2>
+      <p class="entrada">Rowan tiene tres modos. Cambias de uno a otro con <kbd>Tab</kbd>, y siempre sabes si va a hablar, a trabajar o solo a proponer.</p>
+      <div class="modos">
+        <div role="tablist" aria-label="Modos de Rowan" aria-orientation="vertical">
+          <button class="modo" role="tab" aria-selected="false" aria-controls="menu-modos" tabindex="-1" type="button"><b>Chat</b><span>Conversa, responde y hace cosas rápidas. No toca tus proyectos.</span></button>
+          <button class="modo" role="tab" aria-selected="true" aria-controls="menu-modos" type="button"><b>Work</b><span>Trabaja de verdad: crea, cambia y ejecuta hasta terminar el encargo.</span></button>
+          <button class="modo" role="tab" aria-selected="false" aria-controls="menu-modos" tabindex="-1" type="button"><b>Plan</b><span>Investiga y te propone un plan. No cambia nada hasta que tú quieras.</span></button>
         </div>
-        <div class="hero-note"><span class="note-line"></span><span>Una pequeña isla en tu pantalla.<br><b>Un espacio propio para pensar en voz alta.</b></span></div>
-      </div>
-      <div class="stage" aria-label="Vista en movimiento de Rowan Island en el escritorio">
-        <div class="stage-orbit orbit-a"></div><div class="stage-orbit orbit-b"></div>
-        <div class="real-ui hero-real">
-          <video id="hero-loop-video" src="assets/video/clip-02-notch-en-vivo.mp4" poster="renders/hero.png" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video>
+        <div class="capa" id="menu-modos" role="tabpanel" aria-label="El menú de modos en Rowan">
+          <img src="v2/img/modo-chat.webp" width="1260" height="781" alt="Menú de Rowan con el modo Chat marcado" loading="lazy">
+          <img class="ya" src="v2/img/modo-work.webp" width="1260" height="781" alt="Menú de Rowan con el modo Work marcado" loading="lazy">
+          <img src="v2/img/modo-plan.webp" width="1260" height="781" alt="Menú de Rowan con el modo Plan marcado" loading="lazy">
         </div>
-        <div class="float-tag tag-voice"><span class="sound-bars"><i></i><i></i><i></i><i></i></span><span>Escucha y responde</span></div>
-        <div class="float-tag tag-presence"><span class="presence-icon">✳</span><span>Siempre a un gesto</span></div>
-        <div class="stage-caption">TU ESCRITORIO, CON OTRA PRESENCIA</div>
       </div>
-      <a class="scroll-cue" href="#presentacion">DESLIZA <span>↓</span></a>
-    </section>
+    </div>
+  </section>
 
-    <section class="promo-section wrap" id="presentacion" aria-labelledby="promo-video-title">
-      <div class="section-index">00 / EN ACCIÓN</div>
-      <div class="promo-head">
-        <h2 id="promo-video-title">Rowan Island,<br><em>en movimiento.</em></h2>
-        <p>Un recorrido continuo por el asistente y el Dynamic Island sobre Windows: desde sus expresiones orgánicas hasta el control por voz, calendarios, herramientas y actualizaciones con verificación SHA-256.</p>
+  <section id="encargos">
+    <div class="ancho">
+      <h2>Un encargo, <em>de principio a fin.</em></h2>
+      <p class="entrada">Le pides un buscaminas. Esto es lo que ves mientras lo hace, en un ejemplo.</p>
+      <div class="encargo">
+        <ol class="pasos" style="margin:0;padding:0;list-style:none">
+          <li class="ya"><b>Piensa.</b><p>Divide el encargo en pasos y te los enseña antes de empezar.</p><div class="marco" style="--y:230"><img src="v2/img/encargo-piensa.webp" width="1400" height="1473" alt="Rowan muestra los tres pasos del encargo" loading="lazy"></div></li>
+          <li><b>Escribe.</b><p>Ves cada archivo que lee y cada línea que cambia. Si algo no te gusta, lo deshaces.</p><div class="marco" style="--y:745"><img src="v2/img/encargo-escribe.webp" width="1400" height="1473" alt="Rowan escribe el archivo y muestra las líneas nuevas" loading="lazy"></div></li>
+          <li><b>Prueba.</b><p>Ejecuta lo que hizo y lee el resultado. Si algo falla, lo corrige y vuelve a probar.</p><div class="marco" style="--y:873"><img src="v2/img/encargo-prueba.webp" width="1400" height="1473" alt="Rowan ejecuta las pruebas del juego" loading="lazy"></div></li>
+          <li><b>Entrega.</b><p>Te avisa cuando está listo, con lo que hizo a la vista. Mientras tanto, otro chat puede ir con otro encargo.</p><div class="marco" style="--y:770"><img src="v2/img/encargo-entrega.webp" width="1400" height="1473" alt="Rowan avisa que el buscaminas está hecho, probado y abierto" loading="lazy"></div></li>
+        </ol>
+        <div class="fijo" aria-hidden="true"><div class="capa">
+          <img class="ya" src="v2/img/encargo-piensa.webp" width="1400" height="1473" alt=""><img src="v2/img/encargo-escribe.webp" width="1400" height="1473" alt="" loading="lazy"><img src="v2/img/encargo-prueba.webp" width="1400" height="1473" alt="" loading="lazy"><img src="v2/img/encargo-entrega.webp" width="1400" height="1473" alt="" loading="lazy">
+        </div></div>
       </div>
-      <div class="promo-layout">
-        <div class="promo-player-shell" id="promo-player-shell">
-          <video id="promo-main-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/poster-promo.jpg" disablepictureinpicture controlslist="nodownload noplaybackrate">
-            <source src="assets/video/rowan-promo-completa.mp4" type="video/mp4">
-          </video>
-          <div class="promo-ambient-controls">
-            <button type="button" class="promo-ctrl-pill" id="promo-sound-btn" aria-pressed="false" title="Activar o silenciar sonido">Silenciado</button>
-            <button type="button" class="promo-ctrl-pill" id="promo-play-btn" aria-pressed="true" title="Pausar o reanudar">Pausa</button>
-          </div>
-        </div>
-        <aside class="promo-chapters" aria-label="Momentos del recorrido">
-          <div class="promo-chapters-title">MOMENTOS</div>
-          <button type="button" class="promo-chap-btn active" data-time="0"><span class="promo-chap-time">01</span><span class="promo-chap-name">Apertura · Rowan cobra vida</span></button>
-          <button type="button" class="promo-chap-btn" data-time="4.7"><span class="promo-chap-time">02</span><span class="promo-chap-name">Ojos vivos y 100 emociones</span></button>
-          <button type="button" class="promo-chap-btn" data-time="15.4"><span class="promo-chap-time">03</span><span class="promo-chap-name">El Notch vivo en el escritorio</span></button>
-          <button type="button" class="promo-chap-btn" data-time="39.2"><span class="promo-chap-time">04</span><span class="promo-chap-name">Las 9 pestañas del Island</span></button>
-          <button type="button" class="promo-chap-btn" data-time="119.2"><span class="promo-chap-time">05</span><span class="promo-chap-name">Chat IA y Modo Live por voz</span></button>
-          <button type="button" class="promo-chap-btn" data-time="135.4"><span class="promo-chap-time">06</span><span class="promo-chap-name">Modelos, Voz, Control y Updates</span></button>
-          <button type="button" class="promo-chap-btn" data-time="186.5"><span class="promo-chap-time">07</span><span class="promo-chap-name">Rowan Island para Windows</span></button>
-        </aside>
+      <div class="capaz">
+        <div><h3>Archivos y documentos</h3><p>Lee, ordena y escribe archivos. Crea documentos de Word, Excel y PowerPoint.</p></div>
+        <div><h3>Internet y comandos</h3><p>Busca en la web, usa un navegador y ejecuta comandos en tu PC.</p></div>
+        <div><h3>Tus programas</h3><p>Maneja programas de Windows en segundo plano, sin mover tu ratón. Necesita Cua Driver, un componente aparte y de código abierto.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-<section class="playground wrap" id="demo" aria-labelledby="original-demo-title"><div class="section-index">FUNCIONES Y PESTAÑAS / INTERFACES REALES</div><h2 id="original-demo-title">Cada función,<br><em>en movimiento.</em></h2><p>Explora cada pestaña y módulo real de Rowan Island por separado. Haz clic en cualquier función para ver su interfaz animada automáticamente o deja activo el recorrido.</p><div class="fn-showcase" id="fn-showcase"><div class="fn-nav" id="fn-nav"></div><div class="fn-stage"><div class="fn-stage-head"><div><div class="fn-stage-kicker" id="fn-stage-kicker">01 / NOTCH INTELIGENTE</div><p class="fn-stage-desc" id="fn-stage-desc">La cápsula superior muta en tiempo real entre reloj, música, alertas del sistema y avatar de Rowan.</p></div><button type="button" class="fn-auto-badge on" id="fn-auto-btn"><span class="fn-auto-dot"></span><span>Tour automático</span></button></div><div class="fn-real-viewport"><iframe id="fn-frame-island" class="fn-real-frame active" src="interfaces/island/index.html?showcase=notch" title="Interfaz real de Dynamic Island"></iframe><iframe id="fn-frame-rowan" class="fn-real-frame" src="interfaces/rowan/index.html?showcase=rowan-app" title="Interfaz real de Rowan AI" loading="lazy"></iframe></div><div class="fn-foot-note"><span>Vista animada de los diseños reales en <code>interfaces/</code></span><a href="interfaces/index.html" target="_blank" rel="noopener">Abrir versión interactiva completa ↗</a></div></div></div></section>
-    <section class="intro wrap" id="experiencia">
-      <div class="section-index">01 / LA EXPERIENCIA</div>
-      <div class="intro-grid"><h2>No es otra ventana.<br><em>Es Rowan.</em></h2><div><p>Un compañero de escritorio con rostro, voz y un lugar discreto en tu día. Abre el espacio grande para conversar; vuelve a tu trabajo cuando termines.</p><a class="under-link" href="#voz">Así se siente usarlo <span>↓</span></a></div></div>
-      <div class="feature-rail">
-        <article class="feature feature-wide"><a class="feature-art real-ui real-card" href="#presentacion" data-jump-promo="119.2" aria-label="Explorar Voz y Modo Live"><video class="clip-loop" src="assets/video/clip-04-voz-live.mp4" poster="renders/live.png?v=3" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video></a><div class="feature-meta"><span>01 — VOZ Y CONVERSACIÓN</span><span>Habla a tu manera ↗</span></div><h3>De una idea suelta<br>a una buena conversación.</h3><p>Escribe o usa Live para hablar con Rowan de forma natural. Configura tu proveedor de IA y la voz opcional desde la aplicación.</p></article>
-        <article class="feature"><a class="feature-art real-ui real-card" href="#presentacion" data-jump-promo="39.2" aria-label="Explorar Dynamic Island"><video class="clip-loop" src="assets/video/clip-03-island-panel.mp4" poster="renders/island.png?v=3" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video></a><div class="feature-meta"><span>02 — ISLAND</span><span>En tu escritorio ↗</span></div><h3>Cerca cuando hace falta.<br>Discreto el resto del tiempo.</h3><p>Su espacio compacto convive con lo que ya haces. Desde el mini chat puedes abrir la ventana de Rowan.</p></article>
-        <article class="feature"><a class="feature-art real-ui real-card" href="#presentacion" data-jump-promo="135.4" aria-label="Explorar Ajustes y Control"><video class="clip-loop" src="assets/video/clip-05-ajustes-control.mp4" poster="renders/settings.png?v=3" autoplay muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video></a><div class="feature-meta"><span>03 — TUS AJUSTES</span><span>Decides tú ↗</span></div><h3>Una herramienta personal.<br>Con tus límites.</h3><p>Configura proveedores, voz y permisos. Rowan comprueba los permisos antes de ejecutar acciones.</p></article>
+  <section id="diario">
+    <div class="ancho">
+      <h2>Lo de todos los días, <em>al momento.</em></h2>
+      <p class="entrada">Esto se resuelve en tu propia PC, sin llamar a ninguna IA. Por eso no gasta y no te hace esperar.</p>
+      <ul class="dichos">
+        <li><q>Recuérdame mañana a las 9 llamar a Ana</q><p>Deja el recordatorio puesto y te avisa a la hora.</p></li>
+        <li><q>Cuando diga buenas noches, pausa la música y pon el volumen a 20</q><p>Crea una automatización. Desde entonces basta con decirle buenas noches.</p></li>
+        <li><q>¿Cuánto es el 18 % de 250?</q><p>45. También hace unidades, fechas y contraseñas al azar.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="temas" id="temas">
+    <div class="ancho">
+      <h2>300 temas. <em>200 se mueven.</em></h2>
+      <p class="entrada">Volcanes, galaxias, ciudades y ballenas, dibujados con letras detrás de tu conversación.</p>
+    </div>
+    <div class="muro"><img src="v2/img/muro.webp" width="2400" height="1440" alt="Muro con más de cien temas de Rowan" loading="lazy"></div>
+    <div class="ancho elegir">
+      <p class="elige">Toca uno y toda la página se cambia, como hace Rowan.</p>
+      <div class="mundos" role="group" aria-label="Elegir un tema para la página"></div>
+    </div>
+  </section>
+
+  <section id="isla">
+    <div class="ancho isla">
+      <div class="pantalla">
+        <img id="papel" alt="">
+        <button class="notch" type="button" aria-expanded="false" aria-label="Abrir la isla de Rowan"><img class="chica" src="v2/img/isla-0.webp" alt=""><img class="grande" src="v2/img/isla-1.webp" alt=""></button>
+        <p class="pista"><span>Acércate a la isla o tócala</span></p>
       </div>
-    </section>
-
-
-    <section class="island-guide wrap" id="island" aria-labelledby="island-title">
-      <div class="section-index">DYNAMIC ISLAND / TU CENTRO DE CONTROL</div>
-      <div class="island-guide-heading"><h2 id="island-title">Todo a mano.<br><em>Justo arriba.</em></h2><p>Dynamic Island es la cápsula flotante de Rowan Island, situada en la parte superior de tu pantalla. Reúne tu asistente, los controles de Windows y las herramientas del día a día en una sola aplicación.</p></div>
-      <div class="island-states">
-        <article><span class="island-number">01 / COMPACTO</span><h3>La información que acompaña.</h3><p>Rowan, la hora y la batería conviven en el notch. Al reproducir música aparecen la carátula y la información de la canción, mientras Rowan baila. El temporizador también se puede consultar sin abrir el panel.</p></article>
-        <article><span class="island-number">02 / EXPANDIDO</span><h3>Abre tu espacio de trabajo.</h3><p>Accede al mini chat, a tus herramientas y al centro de control. Usa el botón de fijar para mantener el panel abierto y la flecha del chat para pasar a la ventana completa de Rowan.</p></article>
-        <article><span class="island-number">03 / EN CONTEXTO</span><h3>Responde a lo que sucede.</h3><p>La cápsula muestra cambios de volumen, brillo, micrófono, carga y eventos de copiar y pegar. Cede espacio ante aplicaciones en pantalla completa y ajusta su comportamiento durante el arrastre de archivos.</p></article>
+      <div class="texto">
+        <h2>Una isla <em>arriba de todo.</em></h2>
+        <p class="entrada">Cuando no la necesitas es una pastilla con la hora y dos ojos. Al acercarte se abre con lo que usas a diario.</p>
+        <ul class="trae"><li>Chat rápido con Rowan</li><li>Música con su letra</li><li>Wi-Fi, sonido y brillo</li><li>Calendario y tareas</li><li>Portapapeles</li><li>Estante para archivos</li><li>Clima y reloj</li><li>Capturas de pantalla</li><li>Texto de una imagen</li><li>Cuentagotas de color</li></ul>
+        <p class="nota">Se muestra y se esconde con <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>I</kbd></p>
       </div>
-      <div class="island-toolbox"><div class="island-toolbox-intro"><span class="eyebrow">EXPLORA SUS HERRAMIENTAS</span><h3>Menos vueltas.<br>Más cosas resueltas.</h3><p>Abre cada apartado para conocer lo que puedes hacer desde Island.</p><a class="under-link" href="#emociones">Conoce el rostro de Rowan ↓</a></div>
-      <div class="island-tools">
-        <details open><summary>Control de Windows</summary><p>Ajusta brillo y volumen, silencia el sonido y controla el audio por aplicación. Accede a Wi-Fi, Bluetooth, batería y salida de audio; cambia entre tema claro y oscuro. También puedes bloquear, suspender, reiniciar o apagar el equipo, con confirmación para reiniciar y apagar.</p><p><strong>Un gesto rápido:</strong> gira la rueda del ratón sobre el notch para cambiar el volumen en pasos de 5 %.</p></details>
-        <details><summary>Rowan, mini chat y Live</summary><p>Escribe, dicta mensajes o activa Live para conversar por voz. La conversación puede continuar con el panel cerrado: el rostro del notch refleja cuando Rowan escucha, piensa y habla. Desde el mini chat puedes abrir su ventana completa.</p></details>
-        <details><summary>Música y alertas</summary><p>Consulta la canción que Windows está reproduciendo, su carátula y las letras cuando estén disponibles. Rowan acompaña la reproducción con sus animaciones. La cápsula también muestra avisos de volumen, brillo, micrófono, batería y temporizador.</p></details>
-        <details><summary>Calendario, tareas y notas</summary><p>Navega por el calendario mensual y consulta la agenda de cada día. Crea tareas con fecha opcional, márcalas como completadas y añade notas a una fecha. Para ideas sueltas, usa el bloc de texto con guardado automático.</p></details>
-        <details><summary>Portapapeles y Shelf</summary><p>Recupera textos, enlaces, fragmentos de código y archivos copiados. Busca en el historial, filtra, fija elementos importantes y vuelve a copiarlos con un clic. Shelf es una bandeja temporal: arrastra archivos o carpetas para tenerlos a mano. También puedes añadir accesos rápidos en Home.</p></details>
-        <details><summary>Clima por ciudad</summary><p>Consulta temperatura, sensación térmica, humedad, viento, índice UV, precipitación y presión. Cambia de ciudad desde el panel para ver las condiciones del lugar que te interesa.</p></details>
-        <details><summary>Temporizador y cronómetro</summary><p>Configura una cuenta atrás, elige un tiempo predefinido, pausa o reinicia. Recibe una alerta al terminar y consulta el tiempo desde el notch. El cronómetro incluye registro de vueltas.</p></details>
-        <details><summary>Capturas, OCR y color</summary><p>Toma una captura de pantalla, extrae texto con OCR o recoge el código hexadecimal de un color con el cuentagotas. Accede también a los modos de Luz Nocturna, No Molestar y rendimiento.</p></details>
-      </div></div>
-    </section>
+    </div>
+  </section>
 
-    <section class="voice-section" id="voz"><div class="wrap voice-layout"><div class="section-index">02 / UNA FORMA MÁS HUMANA</div><div class="voice-copy"><div class="eyebrow"><span class="live-dot"></span> CONVERSACIÓN, A TU RITMO</div><h2>Piensa en voz alta.<br><em>Rowan te sigue.</em></h2><p>Empieza con una pregunta, una tarea o una idea que todavía no tiene forma. Usa el chat o activa Live cuando prefieras hablar.</p><div class="voice-detail"><span class="detail-symbol">◖</span><span><b>Tu voz es opcional.</b><br>La síntesis de voz se configura con Fish Audio; el chat puede usarse por separado.</span></div></div><div class="voice-visual"><div class="voice-halo"></div><div class="voice-orbit"></div><span class="tiny-mark voice-center"><i></i><i></i></span><div class="transcript"><span class="transcript-label">ROWAN · LIVE</span><span>“Te escucho. Cuéntame<br>por dónde empezamos.”</span><span class="transcript-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div></div></div></section>
+  <section id="emociones">
+    <div class="ancho">
+      <h2>Tiene cara, <em>y se le nota.</em></h2>
+      <p class="entrada">200 emociones con cinco matices cada una. Su ánimo dura: no pone una cara distinta en cada frase. Prueba algunas.</p>
+      <div class="gestos">
+        <div class="escena"><svg class="cara" role="img" aria-label="La cara de Rowan con la emoción elegida"></svg></div>
+        <div class="nombres" role="group" aria-label="Emociones"></div>
+      </div>
+      <p class="nota">También escucha y habla, si quieres. Para dictar, mantén <kbd>Ctrl</kbd> <kbd>Alt</kbd>. La voz de Rowan viene de Fish Audio y necesita su propia clave.</p>
+    </div>
+  </section>
 
-    <section class="emotion-section wrap" id="emociones"><div class="section-index">03 / UN ROSTRO CON MATICES</div><div class="emotion-intro"><div><h2>Cien formas<br>de <em>estar presente.</em></h2><p>Rowan expresa lo que pasa con dos ojos y pequeños cambios de forma, ritmo y brillo. Explora las 100 emociones programadas.</p></div><div class="emotion-count"><strong>100</strong><span>EXPRESIONES<br>PROGRAMADAS</span></div></div><div class="emotion-showcase"><div class="emotion-stage" id="emotion-stage"><span class="stage-glow"></span><div id="rowan-emotion-face" class="rowan-emotion-face"></div><video id="emo-stage-clip" class="emo-stage-clip" src="assets/video/clip-01-emociones.mp4" muted loop playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noplaybackrate"></video><button type="button" class="emo-stage-toggle" id="emo-stage-toggle" aria-pressed="false">En escritorio</button><span class="emotion-current" id="emotion-current">curious</span><span class="emotion-hint">ELIGE UNA EXPRESIÓN</span></div><div class="emotion-browser"><div class="emotion-tools"><label class="emotion-search"><span>⌕</span><input id="emotion-search" type="search" placeholder="Buscar una emoción" aria-label="Buscar una emoción"></label><span class="emotion-result" id="emotion-result">100 de 100</span></div><div class="emotion-filters" id="emotion-filters" aria-label="Filtrar emociones"></div><div class="emotion-grid" id="emotion-grid" aria-live="polite"></div></div></div><p class="emotion-footnote">Cada nombre corresponde al catálogo de expresiones integrado en Rowan. Selecciona uno para ver una interpretación visual.</p></section>
+  <section id="ia">
+    <div class="ancho">
+      <h2>Rowan es el cuerpo. <em>El cerebro lo pones tú.</em></h2>
+      <div class="cerebro">
+        <dl>
+          <dt>Con tu clave</dt><dd>Gemini, Claude, OpenAI, NVIDIA y muchos más. Algunos tienen un nivel gratuito con límites.</dd>
+          <dt>En tu propia PC</dt><dd>Ollama, LM Studio, Jan o la IA local que instala Rowan. Lo que escribes no sale de tu computadora, pero pide una buena PC.</dd>
+          <dt>Con tus agentes</dt><dd>Claude Code, Codex, OpenCode, Antigravity o Gemini CLI. Rowan les pasa trabajo y te muestra lo que hacen.</dd>
+        </dl>
+        <div class="marco"><img src="v2/img/proveedores.webp" width="1800" height="1141" alt="Pantalla de proveedores de IA en Rowan" loading="lazy"></div>
+      </div>
+      <p class="todas">Google Gemini, NVIDIA, OpenRouter, OpenAI, Anthropic, DeepSeek, Groq, Mistral, xAI, Cerebras, Together AI, Fireworks AI, DeepInfra, Perplexity, Moonshot, Z.ai, Alibaba Qwen, MiniMax, SambaNova, Nebius, Novita AI, Hyperbolic, Hugging Face, GitHub Models, Cohere, Venice AI, Chutes, AI/ML API, Lambda, Featherless, Scaleway, Upstage, Vercel AI Gateway, Requesty, Ollama Cloud, Ollama, LM Studio, Jan, llama.cpp, vLLM y cualquier otro compatible con OpenAI.</p>
+    </div>
+  </section>
 
-    <section class="control wrap" id="privacidad"><div class="section-index">04 / CONTROL CLARO</div><div class="control-grid"><div><h2>Tú eliges<br><em>cómo participa.</em></h2><p>Rowan se conecta a los proveedores que configures. Las claves personales no vienen incluidas en la aplicación: tú las añades en Ajustes.</p></div><div class="control-list"><div><span>01</span><p><b>Proveedores a tu elección</b><br>Configura Google AI Studio, OpenRouter o NVIDIA para conversar.</p></div><div><span>02</span><p><b>Permisos visibles</b><br>Activa solo los accesos que quieras permitir y cámbialos en cualquier momento.</p></div><div><span>03</span><p><b>Voz cuando tú quieras</b><br>Fish Audio aporta la síntesis hablada opcional; no sustituye al proveedor de conversación.</p></div></div></div></section>
+  <section id="terminal">
+    <div class="ancho">
+      <h2>También <em>en tu terminal.</em></h2>
+      <p class="entrada">Es un producto aparte, con sus propios chats y ajustes. Abres una consola, escribes <code>rowan</code> y empieza a trabajar en esa carpeta. No hace falta tener el de escritorio.</p>
+      <div class="consola" role="img" aria-label="Demostración: Rowan para terminal arregla dos fallos en el menú de una web y pasa las pruebas"><pre aria-hidden="true"></pre></div>
+      <div class="ordenes">
+        <div><code>rowan</code><p>Se abre en la carpeta donde estás.</p></div>
+        <div><code>rowan -c</code><p>Sigue tu último chat.</p></div>
+        <div><code>rowan "arregla el test"</code><p>Contesta una sola pregunta y termina.</p></div>
+        <div><code>git diff | rowan "resúmelo"</code><p>Recibe lo que le pase otro programa.</p></div>
+      </div>
+    </div>
+  </section>
 
-    <section class="closing wrap" id="descarga"><div class="closing-art"><span class="closing-orbit"></span><span class="tiny-mark closing-mark"><i></i><i></i></span><span class="closing-star">✳</span></div><div class="closing-copy"><div class="eyebrow"><span class="live-dot"></span> ROWAN PARA WINDOWS</div><h2>Tu escritorio<br>puede sentirse <em>más tuyo.</em></h2><p>Rowan e Island funcionan juntos como una sola aplicación de escritorio. Descarga el instalador oficial para Windows.</p><div class="hero-actions" style="margin-top:22px"><a class="button primary" style="margin-top:0" href="https://github.com/62671534m-ctrl/rowan-island-releases/releases/download/v2.0.0/Rowan-Island-Setup-2.0.0.exe" download>Descargar Rowan 2.0 (Windows x64) <span>↓</span></a></div><span class="release-note">Instalador oficial · Windows x64 · Versión 2.0 · Avisa cuando hay una versión nueva</span><div class="more-downloads"><a href="https://github.com/62671534m-ctrl/rowan-island-releases/releases/download/v2.0.0/Rowan-Terminal-Setup-2.0.0.exe" download><b>Rowan para terminal</b><span>Windows x64. Escribe <code>rowan</code> en tu consola.</span></a><a href="https://github.com/62671534m-ctrl/rowan-island-releases/releases/download/v2.0.0/Rowan-Celular-2.0.0.apk" download><b>Rowan en el celular <i>de prueba</i></b><span>Android 8 o más nuevo. Maneja el Rowan de tu PC.</span></a></div><p class="privacy-note">Rowan envía estadísticas de uso: un identificador al azar, la versión, el sistema y si está abierto. No envía tus conversaciones ni tus claves. <a href="https://github.com/62671534m-ctrl/rowan-island-releases/releases/tag/v2.0.0">Novedades y cómo apagarlas</a></p></div></section>
-    <section class="faq wrap" id="preguntas"><div class="section-index">04 / RESPUESTAS DIRECTAS</div><h2>Lo esencial,<br><em>sin letra pequeña.</em></h2><div class="faq-items"><details><summary>¿Rowan es una aplicación web?</summary><p>Rowan es una aplicación de escritorio para Windows que integra Rowan e Island. Esta página presenta el producto.</p></details><details><summary>¿Necesito configurar una API?</summary><p>Sí, debes añadir una clave de un proveedor de conversación compatible desde Ajustes. Las claves personales no vienen incluidas en el instalador.</p></details><details><summary>¿Rowan siempre habla en voz alta?</summary><p>No. La voz es opcional y se configura por separado con Fish Audio. También puedes conversar por texto.</p></details></div></section>
-  </main>
-  <footer class="footer wrap"><a class="brand" href="#inicio"><span class="brand-mark"><i></i><i></i></span><span>rowan</span></a><span>Una presencia propia en tu escritorio.</span><a href="#inicio">VOLVER ARRIBA ↑</a><small>© 2026 Rowan · Proyecto independiente</small></footer>
-  <link rel="stylesheet" href="rowan-face.css"><script src="rowan-face.js"></script><script src="emotions-data.js"></script>
-<link rel="stylesheet" href="demo-animations.css"><script src="demo-animations.js"></script><script src="promo.js"></script>
-<script>
-  document.addEventListener('click', (e) => {
-    if (typeof window.gtag !== 'function') return;
-    const dl = e.target.closest('a[download]');
-    if (dl) {
-      window.gtag('event', 'download_installer', {
-        file_name: (dl.getAttribute('href') || '').split('/').pop() || 'Rowan-Island-Setup.exe',
-        link_url: dl.href
-      });
-      return;
-    }
-    const rel = e.target.closest('a[href*="github.com/62671534m-ctrl/rowan-island-releases/releases"]');
-    if (rel) {
-      window.gtag('event', 'click_github_releases', { link_url: rel.href });
-      return;
-    }
-    const btn = e.target.closest('button, a');
-    if (btn && /presentaci[oó]n/i.test(btn.textContent || '')) {
-      window.gtag('event', 'view_presentation');
-    }
-  });
-</script>
+  <section id="celular">
+    <div class="ancho movil">
+      <div>
+        <p class="prueba">App en pruebas</p>
+        <h2>Tu PC, <em>desde el bolsillo.</em></h2>
+        <p class="entrada">Un control remoto para el Rowan de tu PC. Ves las mismas conversaciones, y lo que pidas se hace en la computadora. Lo vinculas con un código QR.</p>
+        <ul class="condiciones">
+          <li><b>En casa:</b> basta con que los dos estén en la misma red.</li>
+          <li><b>Fuera de casa:</b> necesitas Tailscale en la PC y en el celular, con la misma cuenta.</li>
+          <li><b>La PC:</b> encendida, sin suspender y con Rowan abierto.</li>
+          <li><b>El celular:</b> Android 8 o más nuevo. No hay versión para iPhone.</li>
+        </ul>
+      </div>
+      <div class="telefono"><div class="capa">
+        <img class="ya" src="v2/img/celular-0.webp" width="780" height="1689" alt="Rowan en el celular, en un chat nuevo" loading="lazy"><img src="v2/img/celular-1.webp" width="780" height="1689" alt="" loading="lazy"><img src="v2/img/celular-2.webp" width="780" height="1689" alt="" loading="lazy"><img src="v2/img/celular-3.webp" width="780" height="1689" alt="" loading="lazy">
+      </div><svg class="cara" aria-hidden="true"></svg></div>
+    </div>
+  </section>
+
+  <section class="descarga" id="descarga">
+    <div class="ancho">
+      <h2>Elige <em>tu Rowan.</em></h2>
+      <ul class="bajar">
+        <li><h3>Rowan de escritorio</h3><p>La isla y la ventana grande. Si ya lo tienes, instala encima: tus ajustes se conservan. Para Windows de 64 bits.</p><a class="boton lleno" href="https://github.com/62671534m-ctrl/rowan-island-releases/releases/download/v2.0.0/Rowan-Island-Setup-2.0.0.exe" download>Descargar <small>308 MB</small></a></li>
+        <li><h3>Rowan para terminal</h3><p>Instálalo, abre una consola nueva y escribe <code>rowan</code>. Para Windows de 64 bits.</p><a class="boton linea" href="https://github.com/62671534m-ctrl/rowan-island-releases/releases/download/v2.0.0/Rowan-Terminal-Setup-2.0.0.exe" download>Descargar <small>188 MB</small></a></li>
+        <li><h3>Rowan en el celular, en pruebas</h3><p>Maneja el Rowan de tu PC, así que instala primero el de escritorio. Para Android 8 o más nuevo.</p><a class="boton linea" href="https://github.com/62671534m-ctrl/rowan-island-releases/releases/download/v2.0.0/Rowan-Celular-2.0.0.apk" download>Descargar <small>0,8 MB</small></a></li>
+      </ul>
+      <div class="avisos">
+        <div><h3>Necesitas una IA conectada</h3><p>Las claves no vienen incluidas: cada persona usa las suyas. Rowan te guía al abrirlo.</p></div>
+        <div><h3>Windows puede avisarte</h3><p>Los instaladores aún no llevan firma digital. Puedes comprobar los archivos con sus <a href="https://github.com/62671534m-ctrl/rowan-island-releases/releases/download/v2.0.0/SHA256SUMS.txt">sumas SHA-256</a>.</p></div>
+        <div><h3>Qué datos envía</h3><p>Un identificador al azar, la versión, el sistema, si está abierto y los pasos de actualización. Nunca tus conversaciones ni tus claves. <a href="https://github.com/62671534m-ctrl/rowan-island-releases/releases/tag/v2.0.0">Cómo apagarlo</a>. Esta página usa Google Analytics.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <div class="ancho dudas">
+      <h2>Antes de <em>instalarlo.</em></h2>
+      <div>
+        <details><summary>¿Tengo que pagar por la IA?</summary><p>Depende de la que elijas. Google Gemini, NVIDIA y OpenRouter tienen opciones gratuitas con límites. Una IA local no cobra, pero pide una buena PC. Las condiciones cambian: míralas en la página de cada servicio.</p></details>
+        <details><summary>¿Rowan ve mis conversaciones?</summary><p>Los chats se guardan en tu PC. Lo que escribes le llega a la IA que hayas conectado, que es quien contesta. Si usas una IA local, no sale de tu computadora.</p></details>
+        <details><summary>¿Puede hacer cosas sin preguntarme?</summary><p>Tú eliges el modo y los permisos. En Plan no toca nada. En Work ves cada paso y puedes deshacer los cambios en tus archivos.</p></details>
+        <details><summary>¿Siempre habla en voz alta?</summary><p>No. La voz es opcional y se configura aparte, con Fish Audio. Sin ella funciona igual, por escrito.</p></details>
+        <details><summary>¿Hay versión para Mac o iPhone?</summary><p>No. Rowan de escritorio y Rowan para terminal son para Windows. La app del celular es para Android.</p></details>
+        <details><summary>¿Se actualiza solo?</summary><p>El de escritorio avisa cuando hay una versión nueva. El de terminal y la app del celular todavía no avisan: tienes que volver a esta página.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="ancho">
+    <a class="marca" href="#inicio"><svg viewBox="0 0 21 20" fill="currentColor" aria-hidden="true"><rect width="8" height="20" rx="4"/><rect x="13" width="8" height="20" rx="4"/></svg>rowan</a>
+    <span>© 2026 Rowan. Proyecto independiente.</span>
+    <nav aria-label="Pie"><a href="#descarga">Descargar</a><a href="https://github.com/62671534m-ctrl/rowan-island-releases/releases">Todas las versiones</a><a href="#preguntas">Preguntas</a></nav>
+  </div>
+</footer>
+<script src="v2/datos.js"></script>
+<script src="v2/terminal.js"></script>
+<script src="v2/pagina.js"></script>
 </body>
 </html>
-
